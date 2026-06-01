@@ -13,6 +13,11 @@ app.get("/employees", (req, res) => {
   res.send(employees);
 });
 
+app.get("/employees/random", (req, res) => {
+  const employee = getRandomEmployee();
+  res.send(employee);
+});
+
 app.get("/employees/:id", (req, res) => {
   const { id } = req.params;
   const employee = getEmployee(+id);
@@ -21,10 +26,5 @@ app.get("/employees/:id", (req, res) => {
     return res.status(404).send("Employee not found.");
   }
 
-  res.send(employee);
-});
-
-app.get("/employees/random", (req, res) => {
-  const employee = getRandomEmployee();
   res.send(employee);
 });
